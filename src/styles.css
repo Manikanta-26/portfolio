@@ -15,6 +15,7 @@
   --color-muted: #6a665e;
   --color-faint: #9c978d;
   --color-accent: #2f3bff;
+  --color-coral: #ff6a3d;
 
   --radius-control: 14px;
   --radius-card: 24px;
@@ -138,6 +139,40 @@
 @utility image-frame {
   background: var(--color-surface-2);
   overflow: hidden;
+}
+
+/* Small uppercase section labels: 01 — Projects. */
+@utility eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+/* Tool and skill pills. */
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--color-muted);
+  transition: border-color 0.35s, color 0.35s, background-color 0.35s;
+  &:hover {
+    border-color: var(--color-fg);
+    background: var(--color-surface);
+    color: var(--color-fg);
+  }
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(96deg, var(--color-fg) 8%, var(--color-accent) 62%, var(--color-coral) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Film grain over the hero's colour field. */

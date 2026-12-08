@@ -21,7 +21,13 @@ export function Work() {
         All projects
       </Link>
 
-      <div className="mt-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <p className="eyebrow mt-8 flex items-center gap-3">
+        <span className="text-accent">Case study</span>
+        <span aria-hidden className="h-px w-7 bg-line-strong" />
+        <span>{project.category}</span>
+      </p>
+
+      <div className="mt-4 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <Lines as="h1" className="font-display text-[clamp(56px,10vw,150px)]" lines={[project.title]} />
         <Reveal delay={0.2} className="max-w-md text-pretty text-[17px] leading-relaxed text-muted lg:pb-4">
           {project.summary}
@@ -87,7 +93,9 @@ export function Work() {
       <Link to={`/work/${next.slug}`} className="group mt-32 block border-t border-line pt-10">
         <p className="text-[14px] text-muted">Next project</p>
         <div className="mt-3 flex items-end justify-between gap-6">
-          <h2 className="font-display text-[clamp(44px,8vw,120px)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3">{next.title}</h2>
+          <h2 className="font-display text-[clamp(44px,8vw,120px)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3">
+            {next.title}
+          </h2>
           <span className="image-frame hidden aspect-[4/3] w-[260px] shrink-0 rounded-[20px] sm:block" style={{ background: next.tint }}>
             <img src={next.cover} alt="" className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
           </span>

@@ -2,19 +2,22 @@
 
 export const site = {
   name: 'Appasi Manikanta',
-  role: 'Data analyst',
+  role: 'Data analyst and Python fullstack developer',
   location: 'Hyderabad',
   timezone: 'Asia/Kolkata',
   email: 'manikanta54000@gmail.com',
   phone: '+91 75694 74259',
   available: true,
-  intro: 'Electrical engineering graduate, now working in data. I clean messy datasets, query them in SQL and Python, and build dashboards that answer a question on one screen.',
+  availability: 'Open to Python fullstack, data and electrical roles, pan India',
+  roles: ['Python fullstack + GenAI', 'Data analyst', 'Electrical systems'],
+  openTo: 'Pan India',
+  intro: 'Electrical engineering graduate working in data, now building with Python fullstack and GenAI. I clean messy datasets, query them in SQL and Python, ship small apps, and build dashboards that answer a question on one screen.',
   socials: [
     { label: 'GitHub', href: 'https://github.com/Manikanta-26' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/manikanta-appasi' },
     { label: 'Email', href: 'mailto:manikanta54000@gmail.com' },
   ],
-  marquee: ['SQL', 'Python and Pandas', 'Power BI', 'Tableau', 'Excel', 'Data cleaning', 'Reporting'],
+  marquee: ['SQL', 'Python', 'FastAPI', 'React', 'GenAI', 'Power BI', 'Tableau', 'Data cleaning'],
 }
 
 export interface Project {
@@ -124,8 +127,12 @@ export const services = [
     body: 'Power BI and Tableau reports that answer one question on one screen, with the detail behind them for anyone who wants to check the number.',
   },
   {
-    title: 'Explain it in writing',
-    body: 'Excel and short written summaries for people who will not open the dashboard. Numbers in the right order, caveats where they belong.',
+    title: 'Ship the app',
+    body: 'Python fullstack: FastAPI services, React interfaces and a database behind them. Small applications that turn an analysis into something a team can actually use.',
+  },
+  {
+    title: 'Add the AI layer',
+    body: 'GenAI where it earns its place: LLM APIs, retrieval over your own documents, and prompts designed to produce something you can check rather than something that merely sounds right.',
   },
 ]
 
@@ -137,6 +144,13 @@ export const certifications = [
   { name: 'Microsoft 365 Fundamentals', issuer: 'Microsoft' },
   { name: 'Deloitte Data Analytics Job Simulation', issuer: 'Forage' },
   { name: 'Introduction to Internet of Things', issuer: 'NPTEL' },
+]
+
+export const toolkit = [
+  { group: 'Data and analysis', items: ['SQL', 'Python', 'Pandas', 'Excel', 'Data cleaning'] },
+  { group: 'Python fullstack', items: ['FastAPI', 'Flask', 'REST APIs', 'React', 'PostgreSQL'] },
+  { group: 'GenAI', items: ['LLM APIs', 'Prompt design', 'RAG', 'LangChain'] },
+  { group: 'Tools', items: ['Power BI', 'Tableau', 'Git', 'MATLAB'] },
 ]
 
 export const experience = [

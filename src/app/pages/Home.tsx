@@ -1,22 +1,39 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, Plus } from 'lucide-react'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 
 import { certifications, projects, services, site } from '../../data/site'
+import { HeroChart } from '../components/HeroChart'
 import { Lines, Parallax, Reveal } from '../components/motion'
 import { WorkCard } from '../components/WorkCard'
 import { cx } from '../lib/cx'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
+const facts = [
+  { value: String(projects.length), label: 'projects, end to end' },
+  { value: String(certifications.length), label: 'certifications' },
+  { value: '2026', label: 'B.E. EEE graduate' },
+]
+
 export function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden">
+      <section className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden">
         <HeroField />
-        <div className="relative mx-auto w-full max-w-[1400px] px-5 pb-10 pt-28 sm:px-8 sm:pb-14">
+        <HeroChart />
+
+        <div className="relative mx-auto flex w-full max-w-[1400px] items-center justify-between gap-6 px-5 pt-24 sm:px-8">
+          <p className="eyebrow">Python fullstack · GenAI · Data</p>
+          <p className="hidden items-center gap-2 text-[13px] text-muted sm:flex">
+            <span className="round size-1.5 animate-pulse rounded-full bg-accent" aria-hidden />
+            {site.available ? `Open to roles across ${site.openTo}` : 'Not looking right now'}
+          </p>
+        </div>
+
+        <div className="relative mx-auto w-full max-w-[1400px] px-5 pb-10 pt-16 sm:px-8 sm:pb-14">
           <h1 className="font-display text-[clamp(64px,13.5vw,210px)]">
             {site.name.split(' ').map((word, i) => (
               <span key={word} className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
@@ -26,8 +43,31 @@ export function Home() {
               </span>
             ))}
           </h1>
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.7, ease }} className="mt-10 border-t border-fg/15 pt-6">
-            <p className="max-w-md text-pretty text-[17px] leading-relaxed text-muted sm:text-[19px]">{site.intro}</p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.7, ease }}
+            className="mt-10 grid gap-8 border-t border-fg/15 pt-6 sm:grid-cols-[1.15fr_1fr] sm:items-start sm:gap-16"
+          >
+            <div className="max-w-md">
+              <p className="text-pretty text-[17px] leading-relaxed text-muted sm:text-[19px]">{site.intro}</p>
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {site.roles.map((role) => (
+                  <li key={role} className="chip">
+                    {role}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="grid grid-cols-3 gap-5 sm:justify-self-end sm:gap-10 sm:text-right">
+              {facts.map((fact) => (
+                <div key={fact.label}>
+                  <p className="font-display text-[32px] leading-none sm:text-[42px]">{fact.value}</p>
+                  <p className="mt-1.5 text-[12.5px] leading-snug text-muted">{fact.label}</p>
+                </div>
+              ))}
+            </div>
           </motion.div>
         </div>
       </section>
@@ -46,9 +86,14 @@ export function Home() {
 
       {/* Projects */}
       <section id="work" className="mx-auto max-w-[1400px] scroll-mt-20 px-5 pt-24 sm:px-8 sm:pt-32">
-        <div className="flex items-end justify-between">
-          <Lines as="h2" className="font-display text-[44px] sm:text-[64px]" lines={['Projects']} />
-          <Reveal className="hidden text-[14px] text-muted sm:block">{projects.length} projects, coursework and self-initiated</Reveal>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <SectionLabel index="01">Selected work</SectionLabel>
+            <Lines as="h2" className="font-display mt-4 text-[44px] sm:text-[64px]" lines={['Projects']} />
+          </div>
+          <Reveal className="max-w-[220px] text-[14px] leading-relaxed text-muted">
+            {projects.length} projects, from an unclean dataset to a report someone else can read.
+          </Reveal>
         </div>
         <div className="mt-12 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:gap-x-8 lg:gap-y-20">
           {projects.map((p, i) => (
@@ -59,7 +104,8 @@ export function Home() {
 
       {/* About teaser */}
       <section className="mx-auto max-w-[1400px] px-5 pt-32 sm:px-8 sm:pt-44">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+        <SectionLabel index="02">About</SectionLabel>
+        <div className="mt-8 grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
           <Reveal>
             <Parallax src="/images/workspace.jpg" alt="A desk with a laptop showing a dashboard, and notes" className="aspect-[3/4] max-w-[460px] rounded-image" strength={6} />
           </Reveal>
@@ -74,26 +120,27 @@ export function Home() {
                 I studied electrical engineering and kept ending up at the data. My final-year project was a simulation, and the parts I enjoyed were the measurements, the checks, and the numbers that did not match.
               </p>
               <p className="mt-4">
-                So I took the Google, Power BI and Tableau certifications and pointed the same habit at business data. I work from {site.location}, and I am looking for my first data analyst role.
+                So I took the Google, Power BI and Tableau certifications and pointed the same habit at business data. I am now adding Python fullstack and GenAI to that base, and looking for my first role in data, fullstack or electrical systems anywhere in India.
               </p>
             </Reveal>
             <Reveal delay={0.3} className="mt-8">
-              <Link to="/about" className="link-draw inline-flex items-center gap-1.5 text-[15px] font-medium">
-                More about me
-                <ArrowUpRight className="size-4" />
+              <Link to="/about" className="group inline-flex items-center gap-1.5 text-[15px] font-medium">
+                <span className="link-draw">More about me</span>
+                <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Services */}
+      {/* Capabilities */}
       <section className="mx-auto max-w-[1400px] px-5 pt-32 sm:px-8 sm:pt-44">
         <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20">
           <div>
-            <Lines as="h2" className="font-display text-[40px] sm:text-[56px]" lines={['What I do']} />
+            <SectionLabel index="03">Capabilities</SectionLabel>
+            <Lines as="h2" className="font-display mt-4 text-[40px] sm:text-[56px]" lines={['What I do']} />
             <Reveal delay={0.1} className="mt-4 max-w-xs text-[15px] text-muted">
-              Four things that show up in every dataset. The order matters.
+              Five things I do, in the order they usually happen.
             </Reveal>
           </div>
           <Services />
@@ -102,9 +149,22 @@ export function Home() {
 
       {/* Certifications */}
       <section className="mx-auto max-w-[1400px] px-5 pt-32 sm:px-8 sm:pt-44">
-        <Credentials />
+        <SectionLabel index="04">Credentials</SectionLabel>
+        <div className="mt-8">
+          <Credentials />
+        </div>
       </section>
     </>
+  )
+}
+
+function SectionLabel({ index, children }: { index: string; children: ReactNode }) {
+  return (
+    <p className="eyebrow flex items-center gap-3">
+      <span className="text-accent">{index}</span>
+      <span aria-hidden className="h-px w-7 bg-line-strong" />
+      <span>{children}</span>
+    </p>
   )
 }
 
@@ -113,12 +173,12 @@ export function Home() {
 // grain keeps it from reading as a flat gradient.
 function HeroField() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_60%,transparent_96%)]">
+    <div aria-hidden className="pointer-events-none absolute inset-0 opacity-80 [mask-image:linear-gradient(to_bottom,#000_55%,transparent_96%)]">
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.6, ease }} className="absolute inset-0">
-        <div className="round absolute -top-[25%] right-[-12%] h-[95%] w-[70%] animate-drift-a rounded-full bg-[radial-gradient(closest-side,rgb(47_59_255/0.72),transparent)] blur-3xl" />
-        <div className="round absolute -top-[10%] left-[-12%] h-[80%] w-[62%] animate-drift-b rounded-full bg-[radial-gradient(closest-side,rgb(255_106_61/0.62),transparent)] blur-3xl" />
-        <div className="round absolute top-[22%] left-[32%] h-[70%] w-[56%] animate-drift-c rounded-full bg-[radial-gradient(closest-side,rgb(255_196_120/0.7),transparent)] blur-3xl" />
-        <div className="round absolute top-[45%] right-[12%] h-[50%] w-[40%] animate-drift-b rounded-full bg-[radial-gradient(closest-side,rgb(196_170_255/0.55),transparent)] blur-3xl" />
+        <div className="round absolute -top-[25%] right-[-12%] h-[95%] w-[70%] animate-drift-a rounded-full bg-[radial-gradient(closest-side,rgb(47_59_255/0.62),transparent)] blur-3xl" />
+        <div className="round absolute -top-[10%] left-[-12%] h-[80%] w-[62%] animate-drift-b rounded-full bg-[radial-gradient(closest-side,rgb(255_106_61/0.55),transparent)] blur-3xl" />
+        <div className="round absolute top-[22%] left-[32%] h-[70%] w-[56%] animate-drift-c rounded-full bg-[radial-gradient(closest-side,rgb(255_196_120/0.6),transparent)] blur-3xl" />
+        <div className="round absolute top-[45%] right-[12%] h-[50%] w-[40%] animate-drift-b rounded-full bg-[radial-gradient(closest-side,rgb(196_170_255/0.45),transparent)] blur-3xl" />
       </motion.div>
       <div className="grain absolute inset-0" />
     </div>
@@ -132,18 +192,27 @@ function Services() {
       {services.map((s, i) => {
         const isOpen = open === i
         return (
-          <li key={s.title} className="border-b border-line">
-            <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? -1 : i)} className="group flex w-full items-center gap-6 py-7 text-left">
-              <span className="w-10 shrink-0 text-[14px] tabular-nums text-faint">0{i + 1}</span>
-              <span className={cx('font-display flex-1 text-[32px] transition-colors sm:text-[44px]', isOpen ? 'text-fg' : 'text-fg/60 group-hover:text-fg')}>{s.title}</span>
-              <span className={cx('grid size-10 shrink-0 place-items-center rounded-[12px] border border-line-strong transition-colors duration-300', isOpen && 'border-fg bg-fg text-bg')}>
-                <Plus className={cx('size-4 transition-transform duration-500', isOpen && 'rotate-45')} />
+          <li key={s.title} className="relative border-b border-line">
+            <span
+              aria-hidden
+              className={cx('absolute left-0 top-1/2 h-9 w-px -translate-y-1/2 bg-accent transition-opacity duration-500', isOpen ? 'opacity-100' : 'opacity-0')}
+            />
+            <button
+              type="button"
+              aria-expanded={isOpen}
+              onClick={() => setOpen(isOpen ? -1 : i)}
+              className="group flex w-full items-center gap-6 py-7 pl-4 text-left transition-[padding] duration-500 hover:pl-6"
+            >
+              <span className={cx('w-10 shrink-0 text-[14px] tabular-nums transition-colors', isOpen ? 'text-accent' : 'text-faint')}>0{i + 1}</span>
+              <span className={cx('font-display flex-1 text-[32px] transition-colors sm:text-[44px]', isOpen ? 'text-fg' : 'text-fg/55 group-hover:text-fg')}>{s.title}</span>
+              <span className={cx('grid size-10 shrink-0 place-items-center rounded-[12px] border border-line-strong transition-all duration-300', isOpen && 'rotate-90 border-fg bg-fg text-bg')}>
+                <Plus className="size-4" />
               </span>
             </button>
             <AnimatePresence initial={false}>
               {isOpen && (
                 <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.45, ease }} className="overflow-hidden">
-                  <p className="max-w-xl pb-8 pl-16 text-pretty text-[16px] leading-relaxed text-muted">{s.body}</p>
+                  <p className="max-w-xl pb-8 pl-20 text-pretty text-[16px] leading-relaxed text-muted">{s.body}</p>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -156,15 +225,29 @@ function Services() {
 
 function Credentials() {
   return (
-    <div className="rounded-[32px] bg-fg px-6 py-14 text-bg sm:px-14 sm:py-20">
-      <div className="mx-auto max-w-4xl">
-        <p className="text-[14px] text-bg/60">Certifications</p>
+    <div className="relative overflow-hidden rounded-[32px] bg-fg px-6 py-14 text-bg sm:px-14 sm:py-20">
+      <div
+        aria-hidden
+        className="round pointer-events-none absolute -right-24 -top-24 size-[320px] rounded-full bg-[radial-gradient(closest-side,rgb(47_59_255/0.55),transparent)] blur-2xl"
+      />
+      <div className="relative mx-auto max-w-4xl">
+        <div className="flex items-baseline justify-between gap-6">
+          <p className="text-[14px] text-bg/60">Certifications</p>
+          <p className="text-[14px] text-bg/40">2025 to 2026</p>
+        </div>
         <ul className="mt-6 divide-y divide-bg/15 border-y border-bg/15">
-          {certifications.map((c) => (
-            <li key={c.name} className="flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+          {certifications.map((c, i) => (
+            <motion.li
+              key={c.name}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+              transition={{ duration: 0.6, delay: i * 0.05, ease }}
+              className="flex flex-col gap-1 py-5 transition-colors duration-300 hover:bg-bg/5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
+            >
               <span className="font-display text-[26px] sm:text-[32px]">{c.name}</span>
               <span className="text-[14px] text-bg/60 sm:text-right">{c.issuer}</span>
-            </li>
+            </motion.li>
           ))}
         </ul>
         <p className="mt-8 max-w-xl text-pretty text-[15px] leading-relaxed text-bg/60">
