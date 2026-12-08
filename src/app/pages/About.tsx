@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { certifications, experience, projects, site, toolkit } from '../../data/site'
 import { CountUp } from '../components/CountUp'
 import { Lines, Parallax, Reveal } from '../components/motion'
+import { assetPath } from '../lib/asset'
 
 export function About() {
   return (
@@ -19,7 +20,7 @@ export function About() {
       />
       <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-24">
         <Reveal>
-          <Parallax src="/images/workspace.jpg" alt="A desk with a laptop showing a dashboard, and notes" className="aspect-[3/4] rounded-image" strength={6} />
+          <Parallax src={assetPath('/images/workspace.jpg')} alt="A desk with a laptop showing a dashboard, and notes" className="aspect-[3/4] rounded-image" strength={6} />
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
             {site.socials.map((s) => (
               <li key={s.label}>

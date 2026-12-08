@@ -46,9 +46,12 @@ function Pages() {
   )
 }
 
+// '/' locally, '/portfolio' on GitHub Pages, where the site is not at the root.
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '')
+
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename || undefined}>
       <Preloader />
       <ScrollManager />
       <Nav />

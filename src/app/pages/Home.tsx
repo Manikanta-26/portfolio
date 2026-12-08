@@ -7,6 +7,7 @@ import { certifications, projects, services, site } from '../../data/site'
 import { HeroChart } from '../components/HeroChart'
 import { Lines, Parallax, Reveal } from '../components/motion'
 import { WorkCard } from '../components/WorkCard'
+import { assetPath } from '../lib/asset'
 import { cx } from '../lib/cx'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -107,7 +108,7 @@ export function Home() {
         <SectionLabel index="02">About</SectionLabel>
         <div className="mt-8 grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
           <Reveal>
-            <Parallax src="/images/workspace.jpg" alt="A desk with a laptop showing a dashboard, and notes" className="aspect-[3/4] max-w-[460px] rounded-image" strength={6} />
+            <Parallax src={assetPath('/images/workspace.jpg')} alt="A desk with a laptop showing a dashboard, and notes" className="aspect-[3/4] max-w-[460px] rounded-image" strength={6} />
           </Reveal>
           <div className="flex flex-col justify-center">
             <Lines

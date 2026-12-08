@@ -1,4 +1,5 @@
 // Everything about you lives here. The pages read from this file.
+import { assetPath } from '../app/lib/asset'
 
 export const site = {
   name: 'Appasi Manikanta',
@@ -43,7 +44,7 @@ export const projects: Project[] = [
     client: 'Self-initiated',
     category: 'Data analysis',
     year: '2026',
-    cover: '/images/electricity.jpg',
+    cover: assetPath('/images/electricity.jpg'),
     tint: '#e7e3d8',
     summary: 'An end-to-end analysis of a public household electricity dataset: cleaning the raw readings, querying usage patterns in SQL, and putting the findings on one Power BI page.',
     role: ['Data cleaning', 'SQL analysis', 'Dashboard'],
@@ -61,7 +62,7 @@ export const projects: Project[] = [
     client: 'Academic project',
     category: 'Sensor data',
     year: '2025',
-    cover: '/images/faults.jpg',
+    cover: assetPath('/images/faults.jpg'),
     tint: '#e2e4ee',
     summary: 'A monitoring rig that reads sensors on a transmission line, flags fault conditions on an Arduino, and streams live readings to a computer over UART to be checked in Python.',
     role: ['Firmware in C', 'Sensor testing', 'Python validation'],
@@ -79,7 +80,7 @@ export const projects: Project[] = [
     client: 'Academic project',
     category: 'Python and SQL',
     year: '2025',
-    cover: '/images/library.jpg',
+    cover: assetPath('/images/library.jpg'),
     tint: '#e9e2d7',
     summary: 'A command-line tool built to practise the parts of Python that show up in real work: classes, a schema, queries that answer a question, and tests that catch the awkward cases.',
     role: ['Data model', 'SQL queries', 'Unit tests'],
@@ -97,7 +98,7 @@ export const projects: Project[] = [
     client: 'Final year project',
     category: 'Simulation',
     year: '2026',
-    cover: '/images/inverter.jpg',
+    cover: assetPath('/images/inverter.jpg'),
     tint: '#dde3ea',
     summary: 'A three-level NPC inverter driving an electric-vehicle motor under indirect field-oriented control, modelled in MATLAB/Simulink with total harmonic distortion brought down to 5.58%.',
     role: ['Modelling', 'Control (IFOC)', 'Analysis'],
